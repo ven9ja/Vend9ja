@@ -3,1045 +3,1378 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071D31">
 <title>Vend9ja | Vendor Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/lucide@latest"></script>
 <style>
 :root {
-    --navy: #102A43;
-    --navy-dark: #071D31;
-    --orange: #FF8A34;
-    --white: #FFFFFF;
-    --grey: #F4F6F8;
-    --text: #263746;
-    --muted: #778797;
+    --navy:#071D31;
+    --navy2:#102A43;
+    --orange:#FF8A34;
+    --orange-light:#FFF0E4;
+    --white:#FFFFFF;
+    --bg:#F2F5FA;
+    --text:#14283D;
+    --muted:#77869A;
+    --green:#12A66A;
+    --border:#E8EDF3;
+    --shadow:0 5px 20px rgba(18,42,67,.07);
 }
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-html {
-    min-height: 100%;
-    background: #102A43;
-    scroll-behavior: smooth;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 body {
-    font-family: 'Inter', sans-serif;
-    min-height: 100vh;
-    color: white;
-    background-image:
-        linear-gradient(
-            120deg,
-            rgba(5,24,43,.38),
-            rgba(10,43,70,.30)
-        ),
-        url('https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg');
-    background-position: center center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--text);
 }
-button, input {
-    font-family: inherit;
+button,input {
+    font:inherit;
 }
 button {
-    cursor: pointer;
+    cursor:pointer;
 }
 a {
-    text-decoration: none;
-    color: inherit;
+    text-decoration:none;
+    color:inherit;
 }
-.app {
-    display: flex;
-    min-height: 100vh;
+.layout {
+    min-height:100vh;
 }
 /* SIDEBAR */
 .sidebar {
-    width: 250px;
-    flex-shrink: 0;
-    min-height: 100vh;
-    padding: 20px 15px;
-    background: rgba(7,29,49,.88);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-right: 1px solid rgba(255,255,255,.12);
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    overflow-y: auto;
-    z-index: 100;
-    transition: transform .3s ease;
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:245px;
+    background:var(--navy);
+    color:white;
+    padding:25px 17px;
+    overflow-y:auto;
+    z-index:20;
 }
 .logo-box {
-    height: 65px;
-    width: 100%;
-    background: white;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    margin-bottom: 27px;
+    background:white;
+    border-radius:12px;
+    padding:10px;
+    height:65px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:32px;
 }
 .logo-box img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 3px;
+    width:100%;
+    height:100%;
+    object-fit:contain;
 }
-.sidebar-label {
-    color: rgba(255,255,255,.48);
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    margin: 20px 10px 10px;
-    text-transform: uppercase;
+.nav-heading {
+    color:#8294A9;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.4px;
+    margin:24px 12px 10px;
 }
 .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 12px 13px;
-    border-radius: 9px;
-    color: rgba(255,255,255,.75);
-    font-size: 13px;
-    font-weight: 500;
-    margin-bottom: 4px;
-    transition: .2s;
-}
-.nav-link i {
-    width: 18px;
-    height: 18px;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:12px 13px;
+    border-radius:10px;
+    color:#CFD9E5;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:5px;
+    transition:.2s;
 }
 .nav-link:hover,
 .nav-link.active {
-    background: rgba(255,138,52,.17);
-    color: #FFAA6B;
+    background:rgba(255,138,52,.16);
+    color:var(--orange);
 }
-.nav-link.active {
-    border-left: 3px solid var(--orange);
+.nav-icon {
+    width:21px;
+    text-align:center;
+    font-size:17px;
+}
+.sidebar-bottom {
+    margin-top:35px;
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:17px;
 }
 /* MAIN */
 .main {
-    margin-left: 250px;
-    width: calc(100% - 250px);
-    min-width: 0;
-    padding: 22px 28px 45px;
+    margin-left:245px;
+    padding:27px 32px 50px;
+    max-width:1650px;
 }
-/* TOPBAR */
 .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 24px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:22px;
 }
-.mobile-menu {
-    display: none;
-    border: 0;
-    color: white;
-    background: rgba(255,255,255,.16);
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+.greeting h1 {
+    font-size:25px;
+    color:var(--navy2);
+    font-weight:800;
 }
-.welcome-text h1 {
-    font-size: 23px;
-    font-weight: 800;
-    color: white;
-}
-.welcome-text p {
-    font-size: 12px;
-    color: rgba(255,255,255,.78);
-    margin-top: 5px;
+.greeting p {
+    color:var(--muted);
+    font-size:13px;
+    margin-top:5px;
 }
 .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    display:flex;
+    align-items:center;
+    gap:17px;
 }
-.icon-btn {
-    width: 40px;
-    height: 40px;
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 50%;
-    background: rgba(255,255,255,.15);
-    color: white;
-    display: grid;
-    place-items: center;
-    backdrop-filter: blur(10px);
-    position: relative;
+.notification {
+    width:42px;
+    height:42px;
+    border:0;
+    background:white;
+    border-radius:13px;
+    box-shadow:var(--shadow);
+    position:relative;
+    font-size:19px;
 }
-.icon-btn:hover {
-    background: rgba(255,255,255,.28);
+.notification span {
+    position:absolute;
+    right:-4px;
+    top:-4px;
+    background:#F04452;
+    color:white;
+    border-radius:50%;
+    font-size:10px;
+    width:17px;
+    height:17px;
+    display:grid;
+    place-items:center;
 }
-.notification-dot {
-    width: 7px;
-    height: 7px;
-    background: var(--orange);
-    border-radius: 50%;
-    position: absolute;
-    top: 8px;
-    right: 8px;
+.top-avatar {
+    width:43px;
+    height:43px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid white;
 }
-.top-profile {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 5px 10px 5px 5px;
-    background: rgba(255,255,255,.17);
-    border: 1px solid rgba(255,255,255,.23);
-    border-radius: 30px;
-}
-.top-profile img {
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-.top-profile span {
-    font-size: 12px;
-    font-weight: 600;
-    color: white;
-}
-/* PROFILE CARD */
-.store-profile {
-    position: relative;
-    background: rgba(255,255,255,.91);
-    color: var(--text);
-    border-radius: 16px;
-    overflow: hidden;
-    margin-bottom: 23px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.12);
-}
-.profile-banner {
-    height: 105px;
+/* SHOP BANNER */
+.shop-banner {
+    position:relative;
+    min-height:210px;
+    border-radius:19px;
+    overflow:hidden;
     background:
-        linear-gradient(90deg, rgba(16,42,67,.42), rgba(16,42,67,.05)),
-        url('https://resources.easystore.co/website/images/landing-page/commerce-pricing/campaign-pricing-success/mobile-app.jpg')
-        center 42%/cover no-repeat;
-    position: relative;
+        linear-gradient(100deg,rgba(7,29,49,.98) 5%,rgba(7,29,49,.83) 55%,rgba(7,29,49,.24)),
+        url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1500&q=85") center/cover;
+    padding:25px;
+    color:white;
+    margin-bottom:20px;
 }
-.profile-banner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(16,42,67,.25), transparent);
+.shop-banner:after {
+    content:"";
+    position:absolute;
+    width:340px;
+    height:180px;
+    right:-120px;
+    bottom:-115px;
+    background:var(--orange);
+    transform:rotate(-22deg);
+    border-radius:50%;
+    opacity:.9;
 }
-.profile-content {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 15px;
-    padding: 0 22px 17px;
-    margin-top: -35px;
-    position: relative;
-    z-index: 2;
+.shop-details {
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    gap:19px;
 }
-.profile-info {
-    display: flex;
-    align-items: flex-end;
-    gap: 14px;
-    min-width: 0;
+.shop-avatar-wrap {
+    position:relative;
+    flex-shrink:0;
 }
-.store-avatar {
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    border: 4px solid white;
-    background: #e8edf2;
-    object-fit: cover;
-    flex-shrink: 0;
+.shop-avatar {
+    width:105px;
+    height:105px;
+    border:4px solid white;
+    border-radius:50%;
+    object-fit:cover;
 }
-.store-details {
-    padding-bottom: 5px;
-    min-width: 0;
+.verified {
+    position:absolute;
+    right:0;
+    bottom:2px;
+    width:29px;
+    height:29px;
+    border-radius:50%;
+    background:var(--orange);
+    border:2px solid white;
+    display:grid;
+    place-items:center;
 }
-.store-details h2 {
-    font-size: 18px;
-    font-weight: 800;
-    color: var(--navy);
-    margin-bottom: 4px;
+.shop-info h2 {
+    font-size:22px;
+    margin-bottom:7px;
 }
-.store-details p {
-    font-size: 11px;
-    color: #647586;
-    line-height: 1.5;
+.shop-info p {
+    color:#E0E8F0;
+    font-size:13px;
+    margin-bottom:7px;
 }
-.edit-profile {
-    border: 1px solid #d9e1e8;
-    background: white;
-    color: var(--navy);
-    padding: 10px 15px;
-    border-radius: 8px;
-    font-size: 11px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    flex-shrink: 0;
+.shop-location {
+    font-size:12px;
+    color:#DCE7F3;
 }
-.edit-profile:hover {
-    background: var(--navy);
-    color: white;
+.active-badge {
+    display:inline-block;
+    background:#12A66A;
+    color:white;
+    font-size:10px;
+    padding:4px 9px;
+    border-radius:20px;
+    margin-left:7px;
+    vertical-align:middle;
 }
-/* SECTION HEADINGS */
-.section-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin: 25px 0 13px;
+.shop-url-row {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-top:14px;
+    flex-wrap:wrap;
 }
-.section-heading h2 {
-    font-size: 16px;
-    font-weight: 800;
-    color: white;
-}
-.section-heading p {
-    font-size: 11px;
-    color: rgba(255,255,255,.75);
-    margin-top: 4px;
-}
-.view-all {
-    color: #FFD0AC;
-    font-size: 11px;
-    font-weight: 700;
-}
-/* STAT CARDS */
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 13px;
-}
-.stat-card {
-    background: rgba(255,255,255,.91);
-    color: var(--text);
-    border: 1px solid rgba(255,255,255,.4);
-    border-radius: 13px;
-    padding: 17px;
-    box-shadow: 0 8px 20px rgba(0,0,0,.08);
-}
-.stat-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-.stat-top span {
-    font-size: 11px;
-    color: #68798A;
-    font-weight: 600;
-}
-.stat-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    background: #fff0e5;
-    color: var(--orange);
-}
-.stat-card h3 {
-    font-size: 23px;
-    color: var(--navy);
-    margin: 14px 0 6px;
-    font-weight: 800;
-}
-.stat-bottom {
-    color: #8795A3;
-    font-size: 10px;
-}
-.stat-bottom strong {
-    color: #169B65;
-}
-/* QUICK ACTIONS */
-.quick-actions {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-}
-.action-card {
-    border: 1px solid rgba(255,255,255,.3);
-    background: rgba(255,255,255,.17);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    color: white;
-    padding: 17px 14px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    transition: .2s;
-}
-.action-card:hover {
-    background: rgba(255,255,255,.29);
-    transform: translateY(-2px);
-}
-.action-icon {
-    width: 39px;
-    height: 39px;
-    flex-shrink: 0;
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    background: rgba(255,138,52,.95);
-    color: white;
-}
-.action-card h3 {
-    font-size: 12px;
-    font-weight: 700;
-}
-.action-card p {
-    font-size: 10px;
-    color: rgba(255,255,255,.78);
-    margin-top: 4px;
-}
-/* BOTTOM GRID */
-.bottom-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 15px;
-    margin-top: 23px;
-}
-.panel {
-    background: rgba(255,255,255,.93);
-    color: var(--text);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: 0 8px 22px rgba(0,0,0,.08);
-    min-width: 0;
-}
-.panel-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 15px;
-}
-.panel-heading h3 {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--navy);
-}
-.panel-heading a {
-    color: #D66D24;
-    font-size: 10px;
-    font-weight: 700;
-}
-/* ORDERS TABLE */
-.table-wrap {
-    width: 100%;
-    overflow-x: auto;
-}
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 390px;
-}
-th {
-    text-align: left;
-    font-size: 10px;
-    color: #8A98A6;
-    font-weight: 600;
-    padding: 11px 8px;
-    border-bottom: 1px solid #edf0f3;
-}
-td {
-    padding: 13px 8px;
-    border-bottom: 1px solid #edf0f3;
-    font-size: 10px;
-    color: #46596A;
-}
-td strong {
-    color: var(--navy);
-}
-.status {
-    padding: 5px 8px;
-    border-radius: 20px;
-    font-size: 9px;
-    font-weight: 700;
-    display: inline-block;
-}
-.status.pending {
-    color: #B7791F;
-    background: #FFF4D8;
-}
-.status.completed {
-    color: #16845B;
-    background: #E0F7EC;
-}
-.status.processing {
-    color: #2865A5;
-    background: #E5F0FF;
-}
-/* STORE LINK PANEL */
-.store-link-box {
-    background: #F1F5F8;
-    border: 1px solid #E4EAF0;
-    padding: 13px;
-    border-radius: 10px;
-    margin-bottom: 13px;
-}
-.store-link-box small {
-    font-size: 10px;
-    color: #83909C;
-    display: block;
-    margin-bottom: 7px;
-}
-.link-row {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-.link-row input {
-    min-width: 0;
-    width: 100%;
-    border: none;
-    background: transparent;
-    outline: none;
-    color: var(--navy);
-    font-size: 11px;
-    font-weight: 700;
+.shop-url {
+    background:rgba(0,0,0,.32);
+    padding:9px 12px;
+    border-radius:8px;
+    font-size:12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
 }
 .copy-btn {
-    background: var(--navy);
-    color: white;
-    border: none;
-    padding: 9px;
-    border-radius: 7px;
-    display: grid;
-    place-items: center;
+    border:0;
+    background:transparent;
+    color:white;
+    font-size:11px;
+    font-weight:700;
 }
-.store-buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
+.view-store {
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-top:15px;
+    padding:11px 27px;
+    border-radius:30px;
+    background:var(--orange);
+    color:white;
+    font-size:13px;
+    font-weight:800;
+    min-width:220px;
+    transition:.2s;
 }
-.store-buttons a,
-.store-buttons button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 11px 8px;
-    border-radius: 8px;
-    border: none;
-    font-size: 10px;
-    font-weight: 700;
+.view-store:hover {
+    background:#F2761D;
+    transform:translateY(-2px);
 }
-.visit-btn {
-    background: var(--navy);
-    color: white;
+/* GENERAL PANEL */
+.panel {
+    background:white;
+    border-radius:16px;
+    box-shadow:var(--shadow);
+    padding:19px;
+    margin-bottom:19px;
 }
-.share-btn {
-    background: #FFF0E5;
-    color: #D66D24;
+.section-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:16px;
 }
-/* EMPTY STATE */
-.empty-state {
-    text-align: center;
-    padding: 22px 10px;
-    color: #8795A3;
+.section-heading h2 {
+    font-size:17px;
+    color:var(--navy2);
+    font-weight:800;
 }
-.empty-state i {
-    width: 29px;
-    height: 29px;
-    margin-bottom: 9px;
-    color: #B4C0CB;
+.orange-icon {
+    color:var(--orange);
+    margin-right:7px;
 }
-.empty-state p {
-    font-size: 11px;
-    line-height: 1.6;
+/* QUICK ACTIONS */
+.quick-grid {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
 }
-/* MOBILE OVERLAY */
-.sidebar-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.48);
-    z-index: 90;
+.quick-action {
+    border:1px solid var(--border);
+    background:white;
+    border-radius:13px;
+    min-height:58px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    color:#182C40;
+    font-size:13px;
+    font-weight:750;
+    transition:.2s;
+    padding:10px;
 }
-.sidebar-overlay.show {
-    display: block;
+.quick-action:hover {
+    border-color:var(--orange);
+    transform:translateY(-2px);
+}
+.quick-action .icon {
+    font-size:20px;
+}
+.quick-action.primary {
+    background:var(--orange);
+    color:white;
+    border-color:var(--orange);
+}
+/* ANALYTICS */
+.analytics-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+.analytics-header h2 {
+    font-size:17px;
+}
+.period-select {
+    border:0;
+    background:#F5F7FA;
+    border-radius:8px;
+    padding:8px 10px;
+    color:var(--navy2);
+    font-size:12px;
+    font-weight:700;
+    outline:none;
+}
+.stats-grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+.stat-card {
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:13px;
+    min-width:0;
+}
+.stat-top {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:8px;
+}
+.stat-icon {
+    width:31px;
+    height:31px;
+    display:grid;
+    place-items:center;
+    background:var(--orange-light);
+    color:var(--orange);
+    border-radius:9px;
+    font-size:16px;
+}
+.stat-card strong {
+    font-size:20px;
+    color:#14283D;
+    display:block;
+}
+.stat-card p {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+}
+.growth {
+    color:var(--green);
+    font-size:10px;
+    font-weight:800;
+    margin-top:5px;
+}
+/* CHART */
+.chart-area {
+    margin-top:22px;
+}
+.chart-title {
+    font-size:12px;
+    color:var(--muted);
+    margin-bottom:10px;
+}
+.chart {
+    width:100%;
+    height:170px;
+    display:block;
+}
+.chart-labels {
+    display:flex;
+    justify-content:space-between;
+    color:#77869A;
+    font-size:10px;
+    padding:0 5px;
+}
+/* PRODUCTS */
+.products-tools {
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.add-button {
+    border:0;
+    background:var(--orange);
+    color:white;
+    border-radius:8px;
+    padding:9px 13px;
+    font-size:12px;
+    font-weight:800;
+    white-space:nowrap;
+}
+.search-wrap {
+    position:relative;
+    margin-bottom:15px;
+}
+.search-wrap input {
+    width:100%;
+    border:1px solid #DCE4EE;
+    border-radius:10px;
+    padding:12px 43px 12px 38px;
+    outline:none;
+    font-size:14px;
+    background:#fff;
+}
+.search-wrap input:focus {
+    border-color:var(--orange);
+}
+.search-symbol {
+    position:absolute;
+    left:13px;
+    top:11px;
+    color:#73839A;
+}
+.filter-button {
+    position:absolute;
+    right:7px;
+    top:6px;
+    height:30px;
+    width:32px;
+    border:0;
+    background:white;
+    color:var(--navy2);
+    border-radius:7px;
+    font-size:17px;
+}
+.filter-options {
+    display:none;
+    gap:8px;
+    margin-bottom:14px;
+}
+.filter-options.show {
+    display:flex;
+    flex-wrap:wrap;
+}
+.filter-options select {
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:8px;
+    background:white;
+    color:var(--navy2);
+    font-size:12px;
+}
+.products-grid {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+}
+.product-card {
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    background:white;
+    min-width:0;
+}
+.product-image {
+    width:100%;
+    height:145px;
+    object-fit:cover;
+    background:#F1F3F6;
+    display:block;
+}
+.product-info {
+    padding:10px;
+}
+.product-name {
+    font-size:12px;
+    font-weight:800;
+    line-height:1.4;
+    min-height:32px;
+}
+.product-price {
+    font-size:13px;
+    font-weight:900;
+    margin-top:5px;
+}
+.product-stock {
+    font-size:10px;
+    color:var(--green);
+    margin-top:6px;
+    display:block;
+}
+.product-stock.low {
+    color:#D97706;
+}
+.product-status {
+    display:inline-block;
+    font-size:9px;
+    border-radius:20px;
+    padding:4px 7px;
+    margin-top:7px;
+    background:#E8F8F0;
+    color:#078653;
+    font-weight:800;
+}
+.product-status.draft {
+    background:#FFF2E5;
+    color:#C56A16;
+}
+.product-actions {
+    display:flex;
+    gap:5px;
+    margin-top:9px;
+}
+.edit-product {
+    width:100%;
+    background:var(--navy2);
+    color:white;
+    border:0;
+    border-radius:7px;
+    padding:8px 4px;
+    font-size:11px;
+    font-weight:750;
+}
+.empty-products {
+    grid-column:1/-1;
+    text-align:center;
+    padding:35px 15px;
+    color:var(--muted);
+    font-size:13px;
+}
+/* ORDERS */
+.view-all {
+    color:var(--navy2);
+    font-size:12px;
+    font-weight:800;
+}
+.orders-table {
+    width:100%;
+    border-collapse:collapse;
+    text-align:left;
+}
+.orders-table th {
+    color:#8996A7;
+    font-size:10px;
+    font-weight:800;
+    padding:11px 8px;
+    border-bottom:1px solid var(--border);
+}
+.orders-table td {
+    font-size:11px;
+    padding:13px 8px;
+    border-bottom:1px solid #F0F2F6;
+    white-space:nowrap;
+}
+.orders-table tr:last-child td {
+    border-bottom:0;
+}
+.order-customer {
+    font-weight:750;
+}
+.order-status {
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:800;
+    display:inline-block;
+}
+.received {
+    background:#FFF0E1;
+    color:#D97706;
+}
+.processing {
+    background:#E5F0FF;
+    color:#2873CC;
+}
+.packed {
+    background:#F1E9FF;
+    color:#8247C7;
+}
+.shipped {
+    background:#E5ECF5;
+    color:#183C62;
+}
+.delivered {
+    background:#E4F8ED;
+    color:#138653;
+}
+/* BUSINESS TIP */
+.business-tip {
+    display:flex;
+    align-items:center;
+    gap:13px;
+    background:linear-gradient(100deg,#FFF0E5,#FFF8F2);
+    border-radius:12px;
+    padding:15px;
+    margin-top:18px;
+}
+.tip-icon {
+    color:var(--orange);
+    font-size:27px;
+}
+.business-tip strong {
+    font-size:12px;
+}
+.business-tip p {
+    font-size:11px;
+    color:#64748B;
+    margin-top:4px;
+}
+/* MOBILE NAV */
+.mobile-nav {
+    display:none;
 }
 /* RESPONSIVE */
-@media(max-width: 1100px) {
-    .stats-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .quick-actions {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-@media(max-width: 800px) {
+@media(max-width:1100px) {
     .sidebar {
-        transform: translateX(-100%);
-    }
-    .sidebar.open {
-        transform: translateX(0);
+        width:215px;
     }
     .main {
-        margin-left: 0;
-        width: 100%;
-        padding: 18px 18px 35px;
+        margin-left:215px;
+        padding:24px 20px;
     }
-    .mobile-menu {
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-    }
-    .topbar {
-        justify-content: flex-start;
-    }
-    .welcome-text {
-        flex: 1;
-    }
-    .welcome-text h1 {
-        font-size: 18px;
-    }
-    .bottom-grid {
-        grid-template-columns: 1fr;
+    .products-grid {
+        grid-template-columns:repeat(3,minmax(0,1fr));
     }
 }
-@media(max-width: 520px) {
+@media(max-width:760px) {
+    body {
+        background:#F3F6FB;
+    }
+    .sidebar {
+        display:none;
+    }
     .main {
-        padding: 14px 12px 30px;
+        margin:0;
+        padding:15px 13px 95px;
     }
     .topbar {
-        gap: 9px;
-        margin-bottom: 18px;
+        margin-bottom:17px;
     }
-    .welcome-text h1 {
-        font-size: 15px;
+    .greeting h1 {
+        font-size:23px;
     }
-    .welcome-text p {
-        font-size: 10px;
+    .greeting p {
+        font-size:11px;
     }
     .top-actions {
-        gap: 6px;
+        gap:10px;
     }
-    .icon-btn {
-        width: 35px;
-        height: 35px;
+    .notification {
+        width:37px;
+        height:37px;
     }
-    .top-profile {
-        padding: 3px;
+    .top-avatar {
+        width:38px;
+        height:38px;
     }
-    .top-profile img {
-        width: 29px;
-        height: 29px;
+    .shop-banner {
+        min-height:0;
+        padding:17px 14px;
+        border-radius:17px;
+        margin-bottom:12px;
+        background-position:center;
     }
-    .top-profile span {
-        display: none;
+    .shop-details {
+        gap:12px;
+        align-items:center;
     }
-    .profile-banner {
-        height: 75px;
+    .shop-avatar {
+        width:80px;
+        height:80px;
     }
-    .profile-content {
-        padding: 0 12px 13px;
-        margin-top: -28px;
-        align-items: flex-end;
+    .shop-info h2 {
+        font-size:15px;
+        margin-bottom:5px;
     }
-    .profile-info {
-        gap: 9px;
+    .shop-info p {
+        font-size:11px;
+        line-height:1.4;
+        margin-bottom:5px;
     }
-    .store-avatar {
-        width: 65px;
-        height: 65px;
-        border-width: 3px;
+    .shop-location {
+        font-size:10px;
     }
-    .store-details h2 {
-        font-size: 14px;
+    .active-badge {
+        font-size:8px;
+        padding:3px 6px;
     }
-    .store-details p {
-        font-size: 9px;
+    .shop-url-row {
+        margin-top:11px;
+        gap:7px;
     }
-    .edit-profile {
-        padding: 8px;
-        font-size: 9px;
+    .shop-url {
+        font-size:10px;
+        padding:8px;
+        max-width:100%;
     }
-    .edit-profile i {
-        width: 13px;
-    }
-    .stats-grid {
-        gap: 9px;
-    }
-    .stat-card {
-        padding: 13px 11px;
-    }
-    .stat-card h3 {
-        font-size: 19px;
-    }
-    .stat-top span {
-        font-size: 10px;
-    }
-    .stat-icon {
-        width: 29px;
-        height: 29px;
-    }
-    .quick-actions {
-        gap: 9px;
-    }
-    .action-card {
-        padding: 12px 9px;
-        gap: 8px;
-    }
-    .action-icon {
-        width: 33px;
-        height: 33px;
-    }
-    .action-card h3 {
-        font-size: 10px;
-    }
-    .action-card p {
-        font-size: 9px;
-    }
-    .section-heading h2 {
-        font-size: 14px;
+    .view-store {
+        width:100%;
+        margin-top:12px;
+        min-width:0;
+        padding:10px;
+        font-size:12px;
     }
     .panel {
-        padding: 13px;
+        padding:11px;
+        border-radius:14px;
+        margin-bottom:12px;
     }
-    .panel-heading h3 {
-        font-size: 13px;
+    .quick-grid {
+        grid-template-columns:repeat(2,1fr);
+        gap:7px;
+    }
+    .quick-action {
+        min-height:47px;
+        font-size:12px;
+        padding:8px 5px;
+        gap:8px;
+    }
+    .quick-action .icon {
+        font-size:17px;
+    }
+    .section-heading h2,
+    .analytics-header h2 {
+        font-size:15px;
+    }
+    .stats-grid {
+        grid-template-columns:repeat(3,minmax(0,1fr));
+        gap:7px;
+    }
+    .stat-card {
+        padding:9px 7px;
+        border-radius:10px;
+    }
+    .stat-top {
+        gap:5px;
+        margin-bottom:6px;
+    }
+    .stat-icon {
+        width:25px;
+        height:25px;
+        font-size:13px;
+    }
+    .stat-card strong {
+        font-size:16px;
+    }
+    .stat-card p {
+        font-size:9px;
+        line-height:1.3;
+    }
+    .growth {
+        font-size:8px;
+    }
+    .chart {
+        height:130px;
+    }
+    .chart-labels {
+        font-size:9px;
+    }
+    .products-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:8px;
+    }
+    .product-image {
+        height:125px;
+    }
+    .product-info {
+        padding:8px;
+    }
+    .product-name {
+        font-size:11px;
+    }
+    .product-price {
+        font-size:12px;
+    }
+    .products-tools {
+        gap:5px;
+    }
+    .add-button {
+        font-size:10px;
+        padding:8px 9px;
+    }
+    .orders-table th {
+        font-size:9px;
+    }
+    .orders-table td {
+        font-size:10px;
+        padding:11px 5px;
+    }
+    .orders-table .hide-mobile {
+        display:none;
+    }
+    .business-tip {
+        padding:12px;
+        margin-top:12px;
+    }
+    .mobile-nav {
+        position:fixed;
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        left:0;
+        right:0;
+        bottom:0;
+        height:68px;
+        background:white;
+        border-top:1px solid var(--border);
+        z-index:50;
+        padding-bottom:env(safe-area-inset-bottom);
+        box-shadow:0 -5px 20px rgba(10,35,60,.06);
+    }
+    .mobile-nav a {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-direction:column;
+        gap:3px;
+        font-size:10px;
+        font-weight:700;
+        color:#65758A;
+    }
+    .mobile-nav a span:first-child {
+        font-size:20px;
+    }
+    .mobile-nav a.active {
+        color:var(--orange);
     }
 }
-@media(max-width: 350px) {
-    .quick-actions {
-        grid-template-columns: 1fr;
+@media(max-width:380px) {
+    .main {
+        padding-left:9px;
+        padding-right:9px;
     }
-    .edit-profile {
-        font-size: 0;
+    .shop-avatar {
+        width:67px;
+        height:67px;
     }
-    .edit-profile i {
-        width: 16px;
-        height: 16px;
+    .shop-info h2 {
+        font-size:13px;
+    }
+    .stat-card strong {
+        font-size:14px;
+    }
+    .product-image {
+        height:110px;
     }
 }
 </style>
 </head>
 <body>
-<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
-<div class="app">
-    <!-- SIDEBAR -->
-    <aside class="sidebar" id="sidebar">
-        <div class="logo-box">
-            <img src="logo.PNG" alt="Vend9ja Logo">
-        </div>
-        <div class="sidebar-label">Main Menu</div>
-        <a href="dashboard.html" class="nav-link active">
-            <i data-lucide="layout-dashboard"></i> Dashboard
-        </a>
-        <a href="products.html" class="nav-link">
-            <i data-lucide="package"></i> Products
-        </a>
-        <a href="add-product.html" class="nav-link">
-            <i data-lucide="plus-circle"></i> Add Product
-        </a>
-        <a href="categories.html" class="nav-link">
-            <i data-lucide="layers"></i> Categories
-        </a>
-        <a href="orders.html" class="nav-link">
-            <i data-lucide="shopping-bag"></i> Orders
-        </a>
-        <a href="customers.html" class="nav-link">
-            <i data-lucide="users"></i> Customers
-        </a>
-        <div class="sidebar-label">Store Management</div>
-        <a href="store-design.html" class="nav-link">
-            <i data-lucide="palette"></i> Store Design
-        </a>
-        <a href="store-link.html" class="nav-link">
-            <i data-lucide="link"></i> Store Link & Domain
-        </a>
-        <a href="marketing.html" class="nav-link">
-            <i data-lucide="megaphone"></i> Marketing
-        </a>
-        <a href="discounts.html" class="nav-link">
-            <i data-lucide="badge-percent"></i> Discounts
-        </a>
-        <div class="sidebar-label">Business</div>
-        <a href="analytics.html" class="nav-link">
-            <i data-lucide="chart-no-axes-combined"></i> Analytics
-        </a>
-        <a href="payments.html" class="nav-link">
-            <i data-lucide="wallet"></i> Payments
-        </a>
-        <a href="settings.html" class="nav-link">
-            <i data-lucide="settings"></i> Settings
-        </a>
-        <a href="help.html" class="nav-link">
-            <i data-lucide="circle-help"></i> Help & Support
-        </a>
-        <a href="login.html" class="nav-link">
-            <i data-lucide="log-out"></i> Logout
-        </a>
-    </aside>
-    <!-- MAIN CONTENT -->
-    <main class="main">
-        <!-- TOPBAR -->
-        <header class="topbar">
-            <button class="mobile-menu" onclick="toggleSidebar()" aria-label="Open menu">
-                <i data-lucide="menu"></i>
-            </button>
-            <div class="welcome-text">
-                <h1>Welcome back! 👋</h1>
-                <p>Here's what's happening with your business today.</p>
-            </div>
-            <div class="top-actions">
-                <button class="icon-btn" title="Share your store" onclick="shareStore()">
-                    <i data-lucide="share-2"></i>
-                </button>
-                <button class="icon-btn" title="Notifications" onclick="showMessage('Notifications will be available when your account backend is connected.')">
-                    <i data-lucide="bell"></i>
-                    <span class="notification-dot"></span>
-                </button>
-                <div class="top-profile">
-                    <img src="https://ui-avatars.com/api/?name=My+Store&background=FF8A34&color=fff" alt="Profile">
-                    <span>My Store</span>
-                </div>
-            </div>
-        </header>
-        <!-- STORE PROFILE -->
-        <section class="store-profile">
-            <div class="profile-banner"></div>
-            <div class="profile-content">
-                <div class="profile-info">
-                    <img
-                        class="store-avatar"
-                        src="https://ui-avatars.com/api/?name=My+Store&background=102A43&color=fff&size=150"
-                        alt="Store Profile"
-                    >
-                    <div class="store-details">
-                        <h2>My Vend9ja Store</h2>
-                        <p>Your business, your website, your Vend9ja.</p>
-                    </div>
-                </div>
-                <a href="settings.html" class="edit-profile">
-                    <i data-lucide="edit-3"></i>
-                    Edit Profile
-                </a>
-            </div>
-        </section>
-        <!-- BUSINESS OVERVIEW -->
-        <section>
-            <div class="section-heading">
-                <div>
-                    <h2>Business Overview</h2>
-                    <p>Your store performance at a glance</p>
-                </div>
-                <a href="analytics.html" class="view-all">View Analytics</a>
-            </div>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Total Sales</span>
-                        <div class="stat-icon">
-                            <i data-lucide="wallet"></i>
-                        </div>
-                    </div>
-                    <h3>₦0.00</h3>
-                    <div class="stat-bottom">Sales information will appear here</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Total Orders</span>
-                        <div class="stat-icon">
-                            <i data-lucide="shopping-bag"></i>
-                        </div>
-                    </div>
-                    <h3>0</h3>
-                    <div class="stat-bottom">Orders received by your store</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Total Products</span>
-                        <div class="stat-icon">
-                            <i data-lucide="package"></i>
-                        </div>
-                    </div>
-                    <h3 id="productCount">0</h3>
-                    <div class="stat-bottom">Products added to your store</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-top">
-                        <span>Total Customers</span>
-                        <div class="stat-icon">
-                            <i data-lucide="users"></i>
-                        </div>
-                    </div>
-                    <h3>0</h3>
-                    <div class="stat-bottom">Your customer base</div>
-                </div>
-            </div>
-        </section>
-        <!-- QUICK ACTIONS -->
-        <section>
-            <div class="section-heading">
-                <div>
-                    <h2>Quick Actions</h2>
-                    <p>Manage your store with one click</p>
-                </div>
-            </div>
-            <div class="quick-actions">
-                <a href="add-product.html" class="action-card">
-                    <div class="action-icon">
-                        <i data-lucide="plus"></i>
-                    </div>
-                    <div>
-                        <h3>Add Product</h3>
-                        <p>Upload a new product</p>
-                    </div>
-                </a>
-                <a href="orders.html" class="action-card">
-                    <div class="action-icon">
-                        <i data-lucide="shopping-cart"></i>
-                    </div>
-                    <div>
-                        <h3>Manage Orders</h3>
-                        <p>View customer orders</p>
-                    </div>
-                </a>
-                <a href="store-design.html" class="action-card">
-                    <div class="action-icon">
-                        <i data-lucide="paintbrush"></i>
-                    </div>
-                    <div>
-                        <h3>Customize Store</h3>
-                        <p>Make your store beautiful</p>
-                    </div>
-                </a>
-                <a href="store-link.html" class="action-card">
-                    <div class="action-icon">
-                        <i data-lucide="globe"></i>
-                    </div>
-                    <div>
-                        <h3>Store Link</h3>
-                        <p>Manage your website link</p>
-                    </div>
-                </a>
-            </div>
-        </section>
-        <!-- RECENT ORDERS AND STORE LINK -->
-        <section class="bottom-grid">
-            <div class="panel">
-                <div class="panel-heading">
-                    <h3>Recent Orders</h3>
-                    <a href="orders.html">View All Orders</a>
-                </div>
-                <div class="empty-state">
-                    <i data-lucide="shopping-bag"></i>
-                    <p>No orders yet.<br>When customers place orders, they will appear here.</p>
-                </div>
-            </div>
-            <div class="panel">
-                <div class="panel-heading">
-                    <h3>Your Store Link</h3>
-                    <a href="store-link.html">Manage</a>
-                </div>
-                <div class="store-link-box">
-                    <small>Your online storefront</small>
-                    <div class="link-row">
-                        <input
-                            type="text"
-                            id="storeLink"
-                            value="Your store link will appear here"
-                            readonly
-                        >
-                        <button class="copy-btn" onclick="copyStoreLink()" title="Copy store link">
-                            <i data-lucide="copy"></i>
-                        </button>
-                    </div>
-                </div>
-                <div class="store-buttons">
-                    <a href="store-link.html" class="visit-btn">
-                        <i data-lucide="external-link"></i>
-                        View Store
-                    </a>
-                    <button class="share-btn" onclick="shareStore()">
-                        <i data-lucide="share-2"></i>
-                        Share Store
-                    </button>
-                </div>
-            </div>
-        </section>
-    </main>
+<div class="layout">
+<!-- DESKTOP SIDEBAR -->
+<aside class="sidebar">
+<div class="logo-box">
+    <img src="logo.PNG" alt="Vend9ja Logo">
 </div>
+<div class="nav-heading">MAIN MENU</div>
+<a href="dashboard.html" class="nav-link active"><span class="nav-icon">⌂</span> Dashboard</a>
+<a href="products.html" class="nav-link"><span class="nav-icon">▦</span> Products</a>
+<a href="add-product.html" class="nav-link"><span class="nav-icon">＋</span> Add Product</a>
+<a href="categories.html" class="nav-link"><span class="nav-icon">▤</span> Categories</a>
+<a href="orders.html" class="nav-link"><span class="nav-icon">▣</span> Orders</a>
+<a href="customers.html" class="nav-link"><span class="nav-icon">♙</span> Customers</a>
+<div class="nav-heading">STORE MANAGEMENT</div>
+<a href="store-design.html" class="nav-link"><span class="nav-icon">✧</span> Store Design</a>
+<a href="store-link.html" class="nav-link"><span class="nav-icon">↗</span> Store Link & Domain</a>
+<a href="marketing.html" class="nav-link"><span class="nav-icon">◉</span> Marketing</a>
+<a href="discounts.html" class="nav-link"><span class="nav-icon">％</span> Discounts</a>
+<div class="nav-heading">BUSINESS</div>
+<a href="analytics.html" class="nav-link"><span class="nav-icon">▥</span> Analytics</a>
+<a href="payments.html" class="nav-link"><span class="nav-icon">₦</span> Payments</a>
+<a href="settings.html" class="nav-link"><span class="nav-icon">⚙</span> Settings</a>
+<a href="help.html" class="nav-link"><span class="nav-icon">?</span> Help & Support</a>
+<div class="sidebar-bottom">
+    <a href="login.html" class="nav-link"><span class="nav-icon">⇥</span> Logout</a>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="main">
+<!-- TOP HEADER -->
+<header class="topbar">
+    <div class="greeting">
+        <h1>Hello, Vendor 👋</h1>
+        <p>Welcome back! Let's grow your business today.</p>
+    </div>
+    <div class="top-actions">
+        <button class="notification" aria-label="Notifications">
+            ♧
+            <span>3</span>
+        </button>
+        <img class="top-avatar"
+             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+             alt="Vendor profile">
+    </div>
+</header>
+<!-- SHOP PROFILE BANNER -->
+<section class="shop-banner">
+    <div class="shop-details">
+        <div class="shop-avatar-wrap">
+            <img class="shop-avatar"
+                 src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=250&q=85"
+                 alt="Shop profile picture">
+            <span class="verified">✓</span>
+        </div>
+        <div class="shop-info">
+            <h2>Trendy Fashion Hub <span class="active-badge">Active</span></h2>
+            <p>Fashion for every style and occasion.</p>
+            <div class="shop-location">📍 Lagos, Nigeria</div>
+        </div>
+    </div>
+    <div class="shop-url-row">
+        <div class="shop-url">
+            🔗 <span id="storeUrl">https://vend9ja.shop/trendyfashion</span>
+            <button class="copy-btn" onclick="copyStoreLink()">Copy</button>
+        </div>
+    </div>
+    <a href="store-link.html" class="view-store">View My Store →</a>
+</section>
+<!-- QUICK ACTIONS -->
+<section class="panel">
+    <div class="quick-grid">
+        <a href="add-product.html" class="quick-action primary">
+            <span class="icon">＋</span>
+            Add Product
+        </a>
+        <a href="products.html" class="quick-action">
+            <span class="icon">⬡</span>
+            Products
+        </a>
+        <a href="orders.html" class="quick-action">
+            <span class="icon">♧</span>
+            Manage Orders
+        </a>
+        <button class="quick-action" onclick="shareStore()">
+            <span class="icon">♧</span>
+            Share Store
+        </button>
+    </div>
+</section>
+<!-- SHOP ANALYTICS -->
+<section class="panel">
+    <div class="analytics-header">
+        <h2><span class="orange-icon">▥</span>Shop Analytics</h2>
+        <select class="period-select" id="chartPeriod" onchange="changeChart(this.value)">
+            <option value="week">This Week</option>
+            <option value="month" selected>This Month</option>
+            <option value="year">This Year</option>
+        </select>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">◉</span>
+            </div>
+            <strong>2.5K</strong>
+            <p>Shop Views</p>
+            <div class="growth">↑ 18%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">🛒</span>
+            </div>
+            <strong>48</strong>
+            <p>Orders</p>
+            <div class="growth">↑ 22%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">₦</span>
+            </div>
+            <strong>₦780K</strong>
+            <p>Revenue</p>
+            <div class="growth">↑ 25%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">⬡</span>
+            </div>
+            <strong>52</strong>
+            <p>Products Sold</p>
+            <div class="growth">↑ 20%</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">◷</span>
+            </div>
+            <strong>12</strong>
+            <p>Pending Orders</p>
+        </div>
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-icon">♙</span>
+            </div>
+            <strong>1.2K</strong>
+            <p>Customers</p>
+            <div class="growth">↑ 30%</div>
+        </div>
+    </div>
+    <!-- SALES CHART -->
+    <div class="chart-area">
+        <div class="chart-title">Sales performance</div>
+        <svg class="chart" viewBox="0 0 700 180" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="areaGradient" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#FF8A34" stop-opacity=".30"/>
+                    <stop offset="100%" stop-color="#FF8A34" stop-opacity=".01"/>
+                </linearGradient>
+            </defs>
+            <g stroke="#E9EDF3" stroke-width="1">
+                <line x1="40" y1="20" x2="690" y2="20"/>
+                <line x1="40" y1="60" x2="690" y2="60"/>
+                <line x1="40" y1="100" x2="690" y2="100"/>
+                <line x1="40" y1="140" x2="690" y2="140"/>
+            </g>
+            <g fill="#8B98A8" font-size="10">
+                <text x="2" y="23">750k</text>
+                <text x="2" y="63">500k</text>
+                <text x="2" y="103">250k</text>
+                <text x="18" y="143">0</text>
+            </g>
+            <path id="chartArea"
+                d="M40 118 L145 96 L250 102 L355 72 L460 70 L565 48 L675 36 L675 140 L40 140 Z"
+                fill="url(#areaGradient)"/>
+            <path id="chartLine"
+                d="M40 118 L145 96 L250 102 L355 72 L460 70 L565 48 L675 36"
+                fill="none"
+                stroke="#FF8A34"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+            <g fill="#FF8A34" stroke="white" stroke-width="2">
+                <circle cx="40" cy="118" r="5"/>
+                <circle cx="145" cy="96" r="5"/>
+                <circle cx="250" cy="102" r="5"/>
+                <circle cx="355" cy="72" r="5"/>
+                <circle cx="460" cy="70" r="5"/>
+                <circle cx="565" cy="48" r="5"/>
+                <circle cx="675" cy="36" r="5"/>
+            </g>
+            <rect x="590" y="8" width="78" height="23" rx="6" fill="#102A43"/>
+            <text x="629" y="24" text-anchor="middle" fill="white" font-size="11" font-weight="bold">₦780K</text>
+        </svg>
+        <div class="chart-labels" id="chartLabels">
+            <span>Mon</span><span>Tue</span><span>Wed</span>
+            <span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+    </div>
+</section>
+<!-- MY PRODUCTS -->
+<section class="panel">
+    <div class="section-heading">
+        <h2><span class="orange-icon">⬡</span>My Products</h2>
+        <a href="add-product.html" class="add-button">＋ Add Product</a>
+    </div>
+    <div class="search-wrap">
+        <span class="search-symbol">⌕</span>
+        <input type="search" id="productSearch" placeholder="Search products..." oninput="renderProducts()">
+        <button class="filter-button" onclick="toggleFilters()" aria-label="Show filters">☷</button>
+    </div>
+    <div class="filter-options" id="filterOptions">
+        <select id="categoryFilter" onchange="renderProducts()">
+            <option value="">All Categories</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Bags">Bags</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Beauty">Beauty</option>
+            <option value="Other">Other</option>
+        </select>
+        <select id="statusFilter" onchange="renderProducts()">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="draft">Draft</option>
+        </select>
+        <select id="stockFilter" onchange="renderProducts()">
+            <option value="">All Stock</option>
+            <option value="instock">In Stock</option>
+            <option value="low">Low Stock</option>
+            <option value="out">Out of Stock</option>
+        </select>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+</section>
+<!-- RECENT ORDERS -->
+<section class="panel">
+    <div class="section-heading">
+        <h2><span class="orange-icon">🛒</span>Recent Orders</h2>
+        <a href="orders.html" class="view-all">View All →</a>
+    </div>
+    <div style="overflow-x:auto;">
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>ORDER</th>
+                    <th>CUSTOMER</th>
+                    <th>AMOUNT</th>
+                    <th class="hide-mobile">DATE</th>
+                    <th>STATUS</th>
+                </tr>
+            </thead>
+            <tbody id="ordersBody">
+                <tr>
+                    <td>#1008</td>
+                    <td class="order-customer">Adebayo James</td>
+                    <td>₦45,000</td>
+                    <td class="hide-mobile">Dec 19, 9:12 AM</td>
+                    <td><span class="order-status processing">Processing</span></td>
+                </tr>
+                <tr>
+                    <td>#1007</td>
+                    <td class="order-customer">Mary Okafor</td>
+                    <td>₦32,000</td>
+                    <td class="hide-mobile">Dec 18, 6:45 PM</td>
+                    <td><span class="order-status packed">Packed</span></td>
+                </tr>
+                <tr>
+                    <td>#1006</td>
+                    <td class="order-customer">Samuel Adewale</td>
+                    <td>₦28,000</td>
+                    <td class="hide-mobile">Dec 18, 2:20 PM</td>
+                    <td><span class="order-status shipped">Shipped</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="business-tip">
+        <span class="tip-icon">▥</span>
+        <div>
+            <strong>Business Tip</strong>
+            <p>Keep posting new products to attract more customers!</p>
+        </div>
+        <span style="margin-left:auto;color:var(--orange);font-size:22px;">›</span>
+    </div>
+</section>
+</main>
+<!-- MOBILE BOTTOM NAVIGATION -->
+<nav class="mobile-nav">
+<a href="dashboard.html" class="active">
+    <span>⌂</span>
+    <span>Home</span>
+</a>
+<a href="orders.html">
+    <span>♧</span>
+    <span>Orders</span>
+</a>
+<a href="products.html">
+    <span>⬡</span>
+    <span>Products</span>
+</a>
+<a href="settings.html">
+    <span>•••</span>
+    <span>More</span>
+</a>
+</nav>
 <script>
-lucide.createIcons();
-/* MOBILE SIDEBAR */
-function toggleSidebar() {
-    document.getElementById('sidebar').classList.toggle('open');
-    document.getElementById('sidebarOverlay').classList.toggle('show');
-}
-function closeSidebar() {
-    document.getElementById('sidebar').classList.remove('open');
-    document.getElementById('sidebarOverlay').classList.remove('show');
-}
-/* NOTIFICATION / MESSAGE */
-function showMessage(message) {
-    alert(message);
-}
-/* COPY STORE LINK */
+/* STORE LINK */
+const storeLink = "https://vend9ja.shop/trendyfashion";
 function copyStoreLink() {
-    const linkInput = document.getElementById('storeLink');
-    const link = linkInput.value;
-    if (!link || link === 'Your store link will appear here') {
-        alert('Your store link will appear here after your store link setup is connected.');
-        return;
-    }
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(link)
-            .then(() => alert('Store link copied!'))
-            .catch(() => fallbackCopy(linkInput));
-    } else {
-        fallbackCopy(linkInput);
-    }
+    navigator.clipboard.writeText(storeLink)
+        .then(() => alert("Store link copied!"))
+        .catch(() => prompt("Copy your store link:", storeLink));
 }
-function fallbackCopy(input) {
-    input.select();
-    input.setSelectionRange(0, 99999);
-    try {
-        document.execCommand('copy');
-        alert('Store link copied!');
-    } catch (error) {
-        alert('Unable to copy automatically. Please copy the link manually.');
-    }
-}
-/* SHARE STORE */
-function shareStore() {
-    const link = document.getElementById('storeLink').value;
-    if (!link || link === 'Your store link will appear here') {
-        alert('Your store link will appear here after your store link setup is connected.');
-        return;
-    }
+async function shareStore() {
     if (navigator.share) {
-        navigator.share({
-            title: 'Visit My Store',
-            text: 'Check out my online store!',
-            url: link
-        }).catch(() => {});
+        try {
+            await navigator.share({
+                title: "Trendy Fashion Hub",
+                text: "Visit my store on Vend9ja!",
+                url: storeLink
+            });
+        } catch(error) {}
     } else {
         copyStoreLink();
     }
 }
-/* TEMPORARY PRODUCT COUNT */
-try {
-    const savedProduct = sessionStorage.getItem('vend9ja_new_product');
-    if (savedProduct) {
-        const product = JSON.parse(savedProduct);
-        if (product && product.name) {
-            document.getElementById('productCount').textContent = '1';
-        }
-    }
-} catch (error) {
-    console.log('No temporary product data found.');
+/* FILTER TOGGLE */
+function toggleFilters() {
+    document.getElementById("filterOptions").classList.toggle("show");
 }
+/* PRODUCT DATA */
+const sampleProducts = [
+    {
+        id:"demo-1",
+        name:"Elegant Handbag",
+        price:25000,
+        stock:15,
+        category:"Bags",
+        status:"active",
+        image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+        id:"demo-2",
+        name:"White Sneakers",
+        price:30000,
+        stock:20,
+        category:"Shoes",
+        status:"active",
+        image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+        id:"demo-3",
+        name:"Fashion Dress",
+        price:28000,
+        stock:8,
+        category:"Clothing",
+        status:"active",
+        image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=500&q=80"
+    },
+    {
+        id:"demo-4",
+        name:"Stylish Glasses",
+        price:15000,
+        stock:12,
+        category:"Fashion",
+        status:"active",
+        image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=500&q=80"
+    }
+];
+function getProducts() {
+    try {
+        const saved = JSON.parse(sessionStorage.getItem("vend9ja_products") || "[]");
+        return Array.isArray(saved) && saved.length ? saved : sampleProducts;
+    } catch(error) {
+        return sampleProducts;
+    }
+}
+function formatMoney(value) {
+    return "₦" + Number(value || 0).toLocaleString("en-NG");
+}
+function renderProducts() {
+    const grid = document.getElementById("productsGrid");
+    const search = document.getElementById("productSearch").value.toLowerCase();
+    const category = document.getElementById("categoryFilter").value.toLowerCase();
+    const status = document.getElementById("statusFilter").value.toLowerCase();
+    const stockFilter = document.getElementById("stockFilter").value;
+    let products = getProducts();
+    products = products.filter(product => {
+        const name = String(product.name || "").toLowerCase();
+        const description = String(product.description || "").toLowerCase();
+        const sku = String(product.sku || "").toLowerCase();
+        const matchesSearch =
+            name.includes(search) ||
+            description.includes(search) ||
+            sku.includes(search);
+        const matchesCategory =
+            !category ||
+            String(product.category || "").toLowerCase() === category;
+        const matchesStatus =
+            !status ||
+            String(product.status || "active").toLowerCase() === status;
+        const stock = Number(product.stock || 0);
+        const matchesStock =
+            !stockFilter ||
+            (stockFilter === "instock" && stock > 5) ||
+            (stockFilter === "low" && stock > 0 && stock <= 5) ||
+            (stockFilter === "out" && stock === 0);
+        return matchesSearch && matchesCategory && matchesStatus && matchesStock;
+    });
+    if(!products.length) {
+        grid.innerHTML = `
+            <div class="empty-products">
+                <div style="font-size:30px;margin-bottom:10px;">▦</div>
+                <strong>No products found</strong>
+                <p style="margin-top:7px;">Add products to start displaying them here.</p>
+                <a href="add-product.html" class="add-button" style="display:inline-block;margin-top:15px;">＋ Add Product</a>
+            </div>
+        `;
+        return;
+    }
+    grid.innerHTML = products.slice(0,8).map(product => {
+        const stock = Number(product.stock || 0);
+        const statusValue = String(product.status || "active").toLowerCase();
+        const stockClass = stock <= 5 ? "low" : "";
+        const stockText = stock === 0 ? "Out of Stock" : stock <= 5 ? "Low Stock" : "In Stock";
+        const image = product.image || "https://placehold.co/400x300/f2f5fa/102a43?text=Product";
+        const productId = encodeURIComponent(product.id || "");
+        return `
+            <article class="product-card">
+                <img class="product-image"
+                     src="${escapeHTML(image)}"
+                     alt="${escapeHTML(product.name || "Product")}"
+                     onerror="this.src='https://placehold.co/400x300/f2f5fa/102a43?text=Product'">
+                <div class="product-info">
+                    <div class="product-name">${escapeHTML(product.name || "Unnamed Product")}</div>
+                    <div class="product-price">${formatMoney(product.price)}</div>
+                    <span class="product-stock ${stockClass}">● ${stockText}</span>
+                    <span class="product-status ${statusValue === "draft" ? "draft" : ""}">
+                        ${statusValue === "draft" ? "Draft" : "Active"}
+                    </span>
+                    <div class="product-actions">
+                        <button class="edit-product"
+                            onclick="editProduct('${productId}')">✎ Edit</button>
+                    </div>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    })[char]);
+}
+function editProduct(id) {
+    window.location.href = "add-product.html?edit=" + id;
+}
+/* SALES CHART DEMO */
+const chartData = {
+    week:{
+        line:"M40 118 L145 96 L250 102 L355 72 L460 70 L565 48 L675 36",
+        area:"M40 118 L145 96 L250 102 L355 72 L460 70 L565 48 L675 36 L675 140 L40 140 Z",
+        labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]
+    },
+    month:{
+        line:"M40 118 L145 96 L250 102 L355 72 L460 70 L565 48 L675 36",
+        area:"M40 118 L145 96 L250 102 L355 72 L460 70 L565 48 L675 36 L675 140 L40 140 Z",
+        labels:["Week 1","Week 2","Week 3","Week 4","Week 5","",""]
+    },
+    year:{
+        line:"M40 118 L145 105 L250 92 L355 75 L460 82 L565 50 L675 30",
+        area:"M40 118 L145 105 L250 92 L355 75 L460 82 L565 50 L675 30 L675 140 L40 140 Z",
+        labels:["Jan","Mar","May","Jul","Sep","Nov","Dec"]
+    }
+};
+function changeChart(period) {
+    const data = chartData[period];
+    document.getElementById("chartLine").setAttribute("d",data.line);
+    document.getElementById("chartArea").setAttribute("d",data.area);
+    document.getElementById("chartLabels").innerHTML =
+        data.labels.map(label => `<span>${label}</span>`).join("");
+}
+/* INITIALISE */
+renderProducts();
 </script>
+</div>
 </body>
 </html>
